@@ -215,8 +215,9 @@ html.js .tr:not(.head) .rk{opacity:0;transform:translateX(-18px);transition:.7s 
 .core{position:relative;z-index:2;padding:18px 26px;border-radius:999px;background:var(--grad);font:900 clamp(16px,1.6vw,21px) Archivo,sans-serif;text-align:center;box-shadow:0 0 80px #fd267a66}
 .mm path{fill:none;stroke-width:2.5;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.4s cubic-bezier(.6,0,.2,1)}
 .mm.in path{stroke-dashoffset:0}
-.quote{margin-top:clamp(28px,5svh,56px);font:900 clamp(30px,4.4vw,60px)/1.05 Archivo,sans-serif;letter-spacing:-.02em}
-.ask{margin-top:12px;font:200 clamp(20px,2.2vw,30px)/1.25 Archivo,sans-serif;color:var(--mut)}
+.quote{margin-top:clamp(28px,5svh,56px);font:900 clamp(24px,3vw,44px)/1.1 Archivo,sans-serif;letter-spacing:-.02em;text-align:center}
+@media(min-width:701px){.quote{white-space:nowrap}}
+.ask{text-align:center;margin-top:12px;font:200 clamp(20px,2.2vw,30px)/1.25 Archivo,sans-serif;color:var(--mut)}
 #fin{height:100svh;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 120%,#fd267a44,transparent 60%)}
 #fin h2{font-size:clamp(60px,13vw,190px);font-weight:900;letter-spacing:-.04em}
 #fin p{color:var(--mut);margin-top:16px}
