@@ -20,7 +20,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;letter-spacing:-.02em;line-height:1.02;text-wrap:balance}
 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.band{padding:clamp(18px,5svh,64px) max(6vw,18px);height:100svh;display:grid;align-items:center;overflow:hidden}
+.band{padding:clamp(14px,3.5svh,44px) max(6vw,18px) clamp(84px,11svh,120px);height:100svh;display:grid;align-items:center;overflow:hidden}
 .band>.wrap{width:100%;max-width:1240px;margin:0 auto;transform-origin:50% 50%}
 #bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--grad);transform-origin:0 50%;transform:scaleX(0);z-index:50}
 #dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:40}
@@ -193,15 +193,15 @@ html.js .ob .res{opacity:0;transform:translateX(-14px);transition:.6s .7s}html.j
 #detour{position:relative}#detour>.wrap{position:relative}
 .redbg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,0,8,.9),#140003);opacity:0;pointer-events:none;will-change:opacity}
 #plongee .stick{padding-bottom:15svh}
-.tbl{margin-top:24px;border-top:1px solid #ffffff26}
-.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid #ffffff22}
+.tbl{margin-top:18px;border-top:1px solid #ffffff26}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff22}
 .tr.head{font-size:14px;font-weight:600;color:#e6c3c9;padding:10px 0}
 .tr .t{font:800 clamp(19px,2vw,26px)/1.15 Archivo,sans-serif}
 .tr .bn{color:#ffd0da}
 .tr .bn::before{content:"✓ ";color:#3ee08f}
 .tr .rk{font:900 clamp(19px,2vw,26px)/1.15 Archivo,sans-serif;color:#ff6b81}
 html.js .tr:not(.head) .rk{opacity:0;transform:translateX(-18px);transition:.7s .5s}html.js .tr.in .rk{opacity:1;transform:none}
-.eco{margin-top:24px;display:flex;gap:18px;align-items:center;border-radius:18px;padding:18px 22px;background:#e0102f22;border:1px solid #e0102f77}
+.eco{margin-top:18px;display:flex;gap:18px;align-items:center;border-radius:18px;padding:18px 22px;background:#e0102f22;border:1px solid #e0102f77}
 .eco svg{flex:none;width:44px;height:44px}
 .eco h3{font-size:22px;font-weight:800}
 .eco p{margin:4px 0 0;color:#f0d3d8}
@@ -483,6 +483,7 @@ const drawMM=()=>{const b=mm.getBoundingClientRect(),k=b.width/mm.offsetWidth||1
 const wraps=[...document.querySelectorAll('.band>.wrap')];
 const fit=()=>{for(const w of wraps){const sec=w.parentElement,cs=getComputedStyle(sec),av=sec.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),f=Math.min(1,av/w.offsetHeight);w.style.transform=f<1?`scale(${f})`:''}drawMM()};
 const fro=new ResizeObserver(fit);wraps.forEach(w=>fro.observe(w));addEventListener('resize',fit);
+document.fonts&&document.fonts.ready.then(fit);addEventListener('load',fit);
 
 /* scroll : héro, téléphone, barre, fond rouge */
 const hero=document.getElementById('hero'),pl=document.getElementById('plongee'),phone=document.getElementById('phone'),
