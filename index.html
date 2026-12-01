@@ -27,7 +27,7 @@ h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;letter-spacing:-.02em;lin
 #dots a{width:10px;height:10px;border-radius:50%;border:1.5px solid #fff8;display:block;transition:.3s}
 #dots a.on{background:var(--grad);border-color:transparent;transform:scale(1.5)}
 #ctl{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));display:flex;gap:10px;z-index:45}
-#ctl button{width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;background:#ffffff1a;backdrop-filter:blur(8px)}
+#ctl button{width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;background:#1e1e24e6}
 #ctl #nxt{background:var(--grad);box-shadow:0 8px 30px #fd267a55}
 #ctl button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #ctl button:active{transform:scale(.92)}
@@ -40,10 +40,10 @@ h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;letter-spacing:-.02em;lin
 .src{font-size:13px;color:#77777f;margin-top:14px}
 /* héro */
 #intro{height:100svh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
-#intro::before{content:"";position:absolute;inset:auto -20% -55% -20%;height:90%;background:radial-gradient(closest-side,#fd267a66,#ff785422 55%,transparent);filter:blur(10px)}
+#intro::before{content:"";position:absolute;inset:auto -20% -55% -20%;height:90%;background:radial-gradient(closest-side,#fd267a66,#ff785422 55%,transparent);will-change:opacity}
 #fire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #intro::before{animation:glow 3.2s ease-in-out infinite}
-@keyframes glow{50%{opacity:.75;transform:scale(1.04,1.08)}}
+@keyframes glow{50%{opacity:.7}}
 .hero{position:relative;will-change:transform,opacity;padding:0 16px}
 .hero h1{font-size:clamp(76px,19vw,280px);font-weight:900;letter-spacing:-.05em;line-height:.9}
 .hero p{font:200 clamp(22px,3.4vw,44px)/1.15 Archivo,sans-serif;margin:18px auto 0;max-width:22ch}
@@ -55,7 +55,7 @@ h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;letter-spacing:-.02em;lin
 /* plongée dans le téléphone */
 #plongee{height:420vh;position:relative}
 .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;perspective:1400px}
-.phone{--h:min(74svh,620px);height:var(--h);width:calc(var(--h)*.48);border-radius:calc(var(--h)*.075);background:#111;box-shadow:0 0 0 2px #3a3a3e,0 40px 120px #fd267a33;position:relative;will-change:transform}
+.phone{--h:min(66svh,600px);height:var(--h);width:calc(var(--h)*.48);border-radius:calc(var(--h)*.075);background:#111;box-shadow:0 0 0 2px #3a3a3e,0 30px 70px #fd267a33;position:relative;will-change:transform;backface-visibility:hidden}
 .screen{position:absolute;inset:calc(var(--h)*.014);border-radius:calc(var(--h)*.064);overflow:hidden;background:#0d0d10;display:flex;flex-direction:column;font-size:calc(var(--h)*.021)}
 .isl{position:absolute;top:calc(var(--h)*.014);left:50%;width:30%;height:calc(var(--h)*.036);margin-left:-15%;background:#000;border-radius:20px;z-index:5}
 .stat{display:flex;justify-content:space-between;padding:calc(var(--h)*.016) 8% 0;font-weight:600;height:calc(var(--h)*.06)}
@@ -130,9 +130,9 @@ html.js .steps::before{transform:scaleX(0)}html.js .steps.in::before{transform:n
 @media(max-width:700px){.seg button{padding:8px 11px;font-size:13px}.phones{grid-template-columns:minmax(0,1fr)}.phones[data-mode=both] .old{display:none}.bez iframe{height:56svh}}
 /* page bascule */
 #bascule{height:320vh;position:relative}
-.bstick{perspective:none}
+.bstick{perspective:none;padding:10svh 0 15svh}
 .btitle{position:absolute;top:max(4svh,18px);left:0;right:0;text-align:center;font-size:clamp(28px,4.4vw,58px);font-weight:900;padding:0 16px}
-#bph{--h:min(64svh,580px)}
+#bph{--h:min(56svh,540px)}
 .bold-s{z-index:2;will-change:clip-path}
 .boost{margin-left:auto;display:flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;background:#43285b!important;color:#dfbaff!important;font-weight:600}
 .boost svg,.lock svg{width:1.2em;height:1.2em}
@@ -162,7 +162,7 @@ html.js .steps::before{transform:scaleX(0)}html.js .steps.in::before{transform:n
 .blist .lh{font:600 14px Inter,sans-serif;color:var(--mut)}
 .bcap{bottom:4svh}
 @media(max-width:900px){.blist{display:none}}
-@media(orientation:landscape) and (max-height:540px){.btitle{display:none}#bph{--h:84svh;margin-right:42vw}}
+@media(orientation:landscape) and (max-height:540px){.btitle{display:none}#bph{--h:84svh;margin-right:42vw}.bstick,#plongee .stick{padding:0}}
 /* page 2 */
 .obs{margin-top:26px;display:grid;gap:12px}
 .ob{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:14px;align-items:center}
@@ -190,7 +190,9 @@ html.js .ob .res{opacity:0;transform:translateX(-14px);transition:.6s .7s}html.j
 .loop i{position:absolute;bottom:-6px;width:10px;height:10px;border-radius:50%;background:var(--p2);box-shadow:0 0 12px var(--p2);animation:run 3.2s linear infinite}
 @keyframes run{from{left:100%}to{left:0}}
 /* page 4 */
-#detour{transition:background .2s}
+#detour{position:relative}#detour>.wrap{position:relative}
+.redbg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,0,8,.9),#140003);opacity:0;pointer-events:none;will-change:opacity}
+#plongee .stick{padding-bottom:15svh}
 .tbl{margin-top:24px;border-top:1px solid #ffffff26}
 .tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid #ffffff22}
 .tr.head{font-size:14px;font-weight:600;color:#e6c3c9;padding:10px 0}
@@ -236,6 +238,10 @@ html.js .rv.in{opacity:1;transform:none}
  .tr .bn::before{content:"Bénéfice ✓ ";color:#3ee08f}.tr .rk::before{content:"Risque : ";font:500 14px Inter,sans-serif;color:#e6c3c9}
  .mm{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:22px}.node{padding:14px 16px}.node h3{font-size:22px}.core{justify-self:center}
  #dots{right:8px}#dots a{width:8px;height:8px}
+ .band{padding-bottom:76px}
+ .cap,.bcap{bottom:78px;width:calc(100vw - 32px)}.cap h2{font-size:30px}.cap p{font-size:14px}
+ #plongee .stick{padding-bottom:26svh}.bstick{padding:9svh 0 24svh}#bph{--h:min(52svh,520px)}
+ #ctl button{width:44px;height:44px}
 }
 @media(orientation:landscape) and (max-height:540px){
  .hero h1{font-size:min(19vw,36svh)}.hero p{font-size:min(3.4vw,7svh);margin-top:8px}.hero small{margin-top:10px;font-size:13px}.hint{display:none}
@@ -327,6 +333,7 @@ html.js .rv.in{opacity:1;transform:none}
 </section>
 
 <section class="band" id="detour" data-name="Les détournements">
+ <div class="redbg" id="redbg"></div>
  <div class="wrap">
   <div class="kick rv" style="border-color:#ffffff26;color:#e6c3c9"><b style="color:#ff6b81">4 / 5 · Les détournements et les risques</b><span>Éthique, ambivalence technicienne</span></div>
   <h2 class="ttl rv">Quand la rencontre devient un produit</h2>
@@ -376,8 +383,8 @@ html.js .rv.in{opacity:1;transform:none}
   </div>
   <div class="altgrid">
    <div class="phones" id="phones" data-mode="both">
-    <figure class="ph old"><figcaption><i></i><b>Version initiale</b><span>Simulation Tinder</span></figcaption><div class="bez"><iframe id="fOld" title="Démo Tinder initiale" src="initial.html" sandbox="allow-scripts"></iframe></div></figure>
-    <figure class="ph new"><figcaption><i></i><b>Alternative éthique</b><span>Proposition à valider</span></figcaption><div class="bez"><iframe id="fNew" title="Alternative éthique" src="alternative.html" sandbox="allow-scripts"></iframe></div></figure>
+    <figure class="ph old"><figcaption><i></i><b>Version initiale</b><span>Simulation Tinder</span></figcaption><div class="bez"><iframe id="fOld" title="Démo Tinder initiale" data-src="initial.html" sandbox="allow-scripts"></iframe></div></figure>
+    <figure class="ph new"><figcaption><i></i><b>Alternative éthique</b><span>Proposition à valider</span></figcaption><div class="bez"><iframe id="fNew" title="Alternative éthique" data-src="alternative.html" sandbox="allow-scripts"></iframe></div></figure>
    </div>
    <details class="chg" id="chg" open><summary>Ce qui change</summary><div id="feat"></div></details>
   </div>
@@ -484,37 +491,41 @@ const hero=document.getElementById('hero'),pl=document.getElementById('plongee')
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 let lastCap='';
 const setCap=(t,p)=>{if(t===lastCap)return;lastCap=t;capT.textContent=t;capP.textContent=p};
+const redbg=document.getElementById('redbg');
+let lp=-1,lq=-1,lh=-1;
 const frame=()=>{
  const vh=innerHeight,y=scrollY;
- bar.style.transform=`scaleX(${y/(document.documentElement.scrollHeight-vh)})`;
+ bar.style.transform=`scaleX(${(y/(document.documentElement.scrollHeight-vh)).toFixed(4)})`;
  const r=pl.getBoundingClientRect(),p=cl(-r.top/(r.height-vh));
+ const dr=det.getBoundingClientRect(),q=cl((vh-dr.top)/(vh*.9));
+ if(q!==lq){lq=q;redbg.style.opacity=q.toFixed(3)}
  if(reduce){match.style.opacity=p>.76?1:0;return}
- const h=cl(y/vh);hero.style.transform=`translateY(${h*vh*.3}px) scale(${1+h*.5})`;hero.style.opacity=1-h*1.1;
+ const h=cl(y/vh);
+ if(h!==lh){lh=h;hero.style.transform=`translate3d(0,${(h*vh*.3).toFixed(1)}px,0) scale(${(1+h*.5).toFixed(3)})`;hero.style.opacity=Math.max(0,1-h*1.1).toFixed(3)}
+ if(p===lp)return;lp=p;
  const a=cl(p/.22),e=1-(1-a)**3;
- let sc=.5+.5*e;const z=cl((p-.86)/.14);sc*=1+z*z*9;
- phone.style.transform=`rotateX(${(1-e)*38}deg) rotateZ(${(1-e)*-8}deg) scale(${sc})`;
- flood.style.opacity=cl((z-.55)/.45);
- sl.style.opacity=sr.style.opacity=cl(a*1.5-.4)*(1-cl((p-.3)*6));
+ let sc=.5+.5*e;const z=cl((p-.86)/.14);sc*=1+z*z*4.5;
+ phone.style.transform=`rotateX(${((1-e)*38).toFixed(2)}deg) rotateZ(${((1-e)*-8).toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+ flood.style.opacity=cl((z-.4)/.5).toFixed(3);
+ sl.style.opacity=sr.style.opacity=(cl(a*1.5-.4)*(1-cl((p-.3)*6))).toFixed(3);
  cards.forEach((c,i)=>{const t=cl((p-.26-i*.17)/.15),d=profiles[i][6];
-  c.style.transform=`translateX(${d*t*150}%) rotate(${d*t*24}deg)`;
-  c.querySelector(d>0?'.like':'.nope').style.opacity=cl(t*4)});
- const m=cl((p-.76)/.06);match.style.opacity=m;match.style.transform=`scale(${.85+.15*m})`;
+  c.style.transform=`translate3d(${(d*t*150).toFixed(2)}%,0,0) rotate(${(d*t*24).toFixed(2)}deg)`;
+  c.querySelector(d>0?'.like':'.nope').style.opacity=cl(t*4).toFixed(3)});
+ const m=cl((p-.76)/.06);match.style.opacity=m.toFixed(3);match.style.transform=`scale(${(.85+.15*m).toFixed(3)})`;
  if(p<.24)setCap("Ouvre l'appli.","Profils fictifs générés par IA, pour la démonstration");
  else if(p<.42)setCap('Nope.','Swipe à gauche : passer');
  else if(p<.76)setCap('Like.','Swipe à droite : intérêt');
  else setCap("C'est un match.","Et derrière l'écran, une machine…");
- cap.style.opacity=1-cl((z-.3)/.4);
- const dr=det.getBoundingClientRect(),q=cl((vh-dr.top)/(vh*.9));
- det.style.background=`linear-gradient(180deg,rgba(60,0,8,${q*.9}),rgba(20,0,3,${q}))`;
+ cap.style.opacity=(1-cl((z-.2)/.35)).toFixed(3);
 };
-let tick=false;
-addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{frame();tick=false})}},{passive:true});
-addEventListener('resize',frame);frame();
+let tick=false;const onScroll=()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;frame();window.bFrame&&window.bFrame()})}};
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',()=>{lp=lq=lh=-1;frame()});frame();
 
 /* intro : feu léger en fond */
 {const cv=document.getElementById('fire'),cx=cv.getContext('2d'),intro=document.getElementById('intro');
  let W=0,H=0,on=true,raf=0;const em=[];
- const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=intro.clientWidth;H=intro.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
+ const size=()=>{const d=.5;W=intro.clientWidth;H=intro.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
  const spawn=()=>({x:W/2+(Math.random()-.5)*Math.min(W*.45,380),y:H*.95,v:.35+Math.random()*.9,r:.8+Math.random()*2.2,l:0,L:260+Math.random()*320,s:Math.random()*6.28,c:Math.random()<.5?'253,38,122':'255,140,84'});
  const n=(t,a,b)=>Math.sin(t*a)*.6+Math.sin(t*b+1.7)*.4;
  const tongue=(x,by,w,hg,sw,c0,c1,al)=>{const g=cx.createLinearGradient(0,by,0,by-hg);g.addColorStop(0,`rgba(${c0},${al})`);g.addColorStop(1,`rgba(${c1},0)`);
@@ -562,20 +573,21 @@ parts.innerHTML=P.map(q=>`<i style="top:${q.y.toFixed(1)}%;left:${(q.b*100).toFi
 const pEls=[...parts.children];
 const bT=document.getElementById('bT'),bP=document.getElementById('bP');let bLast='';
 const bCap=(t,s)=>{if(t===bLast)return;bLast=t;bT.textContent=t;bP.textContent=s};
-const bFrame=()=>{const vh=innerHeight,r=bsec.getBoundingClientRect(),p=cl(-r.top/(r.height-vh)),e=cl((p-.12)/.76);
+let le=-1;const bFrame=()=>{const vh=innerHeight,r=bsec.getBoundingClientRect(),p=cl(-r.top/(r.height-vh)),e=cl((p-.12)/.76);
+ if(e===le)return;le=e;
  bOldS.style.clipPath=`inset(0 0 0 ${(e*100).toFixed(2)}%)`;
  eraser.style.left=(e*100)+'%';eraser.style.opacity=e>0&&e<1?1:0;
  const W=bph.clientWidth;
  if(!reduce)P.forEach((q,i)=>{const t=(e-q.b)/.22,el=pEls[i];
   if(t<=0||t>=1){el.style.opacity=0;return}
-  el.style.opacity=1-t;el.style.transform=`translate(${(-q.dx*t*W/200).toFixed(1)}px,${(q.dy*t).toFixed(1)}px) rotate(${(q.r*t).toFixed(0)}deg) scale(${(1-t*.6).toFixed(2)})`});
+  el.style.opacity=(1-t).toFixed(2);el.style.transform=`translate3d(${(-q.dx*t*W/200).toFixed(1)}px,${(q.dy*t).toFixed(1)}px,0) rotate(${(q.r*t).toFixed(0)}deg) scale(${(1-t*.6).toFixed(2)})`});
  oL.forEach((li,i)=>li.classList.toggle('x',e>(i+.5)/olds.length));
  nL.forEach((li,i)=>li.classList.toggle('v',e>(i+.8)/news.length));
  if(e<=0)bCap("L'ancien Tinder.","Conçu pour te garder dans l'appli");
  else if(e<1)bCap('On efface…','Boost, likes cachés, swipe sans fin');
  else bCap('Place au nouveau.','Conçu pour que tu fasses de vraies rencontres');
 };
-let bTick=false;addEventListener('scroll',()=>{if(!bTick){bTick=true;requestAnimationFrame(()=>{bFrame();bTick=false})}},{passive:true});addEventListener('resize',bFrame);bFrame();
+window.bFrame=bFrame;addEventListener('resize',()=>{le=-1;bFrame()});bFrame();
 
 /* page optimisation : bascule et réinitialisation */
 const feats=[['Le choix d\'un profil','Photo dominante, swipe instantané.','Intentions et intérêts visibles, confirmation avant d\'envoyer un intérêt.'],
@@ -587,13 +599,15 @@ document.getElementById('feat').innerHTML=feats.map(f=>`<div class="feat"><b>${f
 const phonesEl=document.getElementById('phones'),segB=[...document.querySelectorAll('.seg [data-m]')];
 const setMode=m=>{phonesEl.dataset.mode=m;segB.forEach(b=>b.classList.toggle('on',b.dataset.m===m))};
 segB.forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
-document.getElementById('rst').addEventListener('click',()=>{for(const id of ['fOld','fNew']){const f=document.getElementById(id);f.src=f.getAttribute('src')}});
+document.getElementById('rst').addEventListener('click',()=>{for(const id of ['fOld','fNew']){const f=document.getElementById(id);f.src=f.dataset.src}});
+const ifo=new IntersectionObserver(es=>{if(es[0].isIntersecting){for(const id of ['fOld','fNew']){const f=document.getElementById(id);if(!f.src)f.src=f.dataset.src}ifo.disconnect()}},{rootMargin:'150% 0px'});
+ifo.observe(document.getElementById('alternative'));
 if(innerWidth<700){setMode('new');document.getElementById('chg').open=false}
 
 /* mode présentation : chaque appui = une page ou une étape du téléphone */
 const stops=()=>{const vh=innerHeight,top=el=>el.getBoundingClientRect().top+scrollY,out=[0];
  const pt=top(pl),span=pl.offsetHeight-vh;
- [.22,.41,.58,.75,.83,1].forEach(f=>out.push(pt+span*f));
+ [.22,.41,.58,.83].forEach(f=>out.push(pt+span*f));
  secs.slice(2).forEach(x=>{const t=top(x);out.push(t);if(x.dataset.steps)x.dataset.steps.split(',').forEach(f=>out.push(t+(x.offsetHeight-vh)*+f))});
  const max=document.documentElement.scrollHeight-vh;return out.map(v=>Math.round(Math.min(v,max)))};
 let anim=0,target=null;
